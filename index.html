@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MecaPL Academy - Tous Mes Cours Bac Pro & BTS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">⚙️</div>
+                <h1>MecaPL<span class="academy">Academy</span></h1>
+            </div>
+            <button class="add-course-btn" id="addCourseBtn">
+                <span class="plus-icon">+</span>
+                Ajouter un cours
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2 class="hero-title">Tous Mes Cours<br><span class="highlight">Bac Pro à BTS Mécanique PL</span></h2>
+            <p class="hero-subtitle">Matières générales & techniques - Organisez et accédez à tous vos cours en un clic</p>
+        </div>
+        <div class="hero-decoration">
+            <div class="gear gear-1">⚙️</div>
+            <div class="gear gear-2">⚙️</div>
+            <div class="gear gear-3">⚙️</div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <h3 class="filter-title">📚 Filtrer par Classe</h3>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-class="all">Tous les cours</button>
+                <button class="filter-btn" data-class="2nd-pro">2nde Pro</button>
+                <button class="filter-btn" data-class="1ere-pro">1ère Pro</button>
+                <button class="filter-btn" data-class="term-pro">Terminale Pro</button>
+                <button class="filter-btn" data-class="bts-1">BTS 1ère année</button>
+                <button class="filter-btn" data-class="bts-2">BTS 2ème année</button>
+            </div>
+            
+            <h3 class="filter-title">🎯 Filtrer par Matière</h3>
+            <div class="subject-filter-bar">
+                <button class="subject-filter-btn active" data-subject="all">Toutes</button>
+                <button class="subject-filter-btn" data-subject="Mathématiques">📐 Maths</button>
+                <button class="subject-filter-btn" data-subject="Français">📖 Français</button>
+                <button class="subject-filter-btn" data-subject="Physique-Chimie">🔬 Physique-Chimie</button>
+                <button class="subject-filter-btn" data-subject="Anglais">🇬🇧 Anglais</button>
+                <button class="subject-filter-btn" data-subject="Histoire-Géo">🌍 Histoire-Géo</button>
+                <button class="subject-filter-btn" data-subject="Arts Appliqués">🎨 Arts Appliqués</button>
+                <button class="subject-filter-btn" data-subject="AFS">💼 AFS</button>
+                <button class="subject-filter-btn" data-subject="ENS.PRO">🛠️ ENS.PRO</button>
+                <button class="subject-filter-btn" data-subject="Économie-gestion">💰 Économie-gestion</button>
+                <button class="subject-filter-btn" data-subject="PSE">🏥 PSE</button>
+                <button class="subject-filter-btn" data-subject="Technologie">⚙️ Techno</button>
+                <button class="subject-filter-btn" data-subject="Maintenance">🔧 Maintenance</button>
+                <button class="subject-filter-btn" data-subject="Autre">📚 Autre</button>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Rechercher un cours...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Grid -->
+    <main class="main-content">
+        <div class="container">
+            <div id="coursesGrid" class="courses-grid">
+                <!-- Les cours seront générés dynamiquement par JavaScript -->
+            </div>
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">📚</div>
+                <h3>Aucun cours pour le moment</h3>
+                <p>Commencez par ajouter votre premier cours !</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Ajouter/Modifier Cours -->
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Ajouter un cours</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="courseForm">
+                <div class="form-group">
+                    <label for="courseTitle">Titre du cours *</label>
+                    <input type="text" id="courseTitle" required placeholder="Ex: Moteurs thermiques">
+                </div>
+                
+                <div class="form-group">
+                    <label for="courseClass">Classe *</label>
+                    <select id="courseClass" required>
+                        <option value="">Sélectionner une classe</option>
+                        <option value="2nd-pro">2nde Pro</option>
+                        <option value="1ere-pro">1ère Pro</option>
+                        <option value="term-pro">Terminale Pro</option>
+                        <option value="bts-1">BTS 1ère année</option>
+                        <option value="bts-2">BTS 2ème année</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="courseSubject">Matière *</label>
+                    <select id="courseSubject" required>
+                        <option value="">Sélectionner une matière</option>
+                        <optgroup label="Matières Générales">
+                            <option value="Mathématiques">📐 Mathématiques</option>
+                            <option value="Français">📖 Français</option>
+                            <option value="Physique-Chimie">🔬 Physique-Chimie</option>
+                            <option value="Anglais">🇬🇧 Anglais</option>
+                            <option value="Histoire-Géo">🌍 Histoire-Géographie</option>
+                            <option value="Arts Appliqués">🎨 Arts Appliqués</option>
+                            <option value="AFS">💼 AFS (Analyse Fonctionnelle et Structurelle)</option>
+                            <option value="ENS.PRO Éco">🛠️ ENS.PRO</option>
+                            <option value="Économie-gestion">💰 Économie-gestion</option>
+                            <option value="PSE">🏥 PSE (Prévention Santé Environnement)</option>
+                        </optgroup>
+                        <optgroup label="Matières Techniques">
+                            <option value="Technologie">⚙️ Technologie Mécanique</option>
+                            <option value="Maintenance">🔧 Maintenance des Véhicules</option>
+                            <option value="Électronique">💡 Électronique Automobile</option>
+                            <option value="Hydraulique">🌊 Hydraulique</option>
+                            <option value="Pneumatique">💨 Pneumatique</option>
+                            <option value="Diagnostic">🔍 Diagnostic</option>
+                        </optgroup>
+                        <optgroup label="Autre">
+                            <option value="Autre">📚 Autre matière</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="courseDescription">Description</label>
+                    <textarea id="courseDescription" rows="3" placeholder="Description du cours..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="courseFile">Fichier du cours</label>
+                    <input type="file" id="courseFile" accept=".pdf,.doc,.odt,.ods,.docx,.ppt,.pptx">
+                    <small>PDF, DOC, ODT, ODS, DOCX, PPT, PPTX acceptés</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="courseLink">Ou lien externe</label>
+                    <input type="url" id="courseLink" placeholder="https://...">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Annuler</button>
+                    <button type="submit" class="btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 MecaPL Academy - Tous vos cours de Bac Pro à BTS Mécanique PL</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
